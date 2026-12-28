@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss:; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#060506">
+<title>Transmaite, transmissor de tela</title>
+<meta name="description" content="Transmita sua tela direto para os amigos, em até 4K a 60 quadros, sem instalar nada.">
+<meta property="og:title" content="Transmaite, transmissor de tela">
+<meta property="og:description" content="Entre na sala e assista direto pelo navegador.">
+<meta property="og:image" content="https://21word.github.io/transmaite/img/capa.jpg">
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="stylesheet" href="estilo.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="sprite"><defs>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 11 6-4v10l-6-4z"/></symbol>
+<symbol id="i-tela" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 14V8m-3 2.500 3-3 3 3"/></symbol>
+<symbol id="i-troca" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+<symbol id="i-ajuste" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-cinema" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M6 2h12M6 22h12"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-sair" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M4 12h11m-4-4 4 4-4 4"/></symbol>
+<symbol id="i-copia" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></symbol>
+<symbol id="i-cheia" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-pip" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="12" width="6" height="5"/></symbol>
+<symbol id="i-grava" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" class="cheio"/></symbol>
+<symbol id="i-fecha" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-envia" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+</defs></svg>
+
+<main id="inicio" class="inicio">
+  <section class="entrada">
+    <img class="entrada__logo" src="img/logo.webp" width="1195" height="420" alt="Transmaite, transmissor de tela">
+    <h1 id="titulo">Sua tela, direto pros amigos</h1>
+    <p id="subtitulo">Até 4K a 60 quadros, no navegador, sem instalar nada.</p>
+    <form id="form-entrar" autocomplete="off">
+      <label for="nome">Seu nome</label>
+      <input id="nome" maxlength="24" required placeholder="Como vão te chamar">
+      <label for="codigo">Código da sala</label>
+      <input id="codigo" maxlength="80" spellcheck="false" placeholder="Vazio cria uma sala nova">
+      <button class="botao botao--forte" id="btn-entrar">Criar sala</button>
+    </form>
+    <noscript>Ative o JavaScript para transmitir.</noscript>
+  </section>
+  <div class="arte"><img src="img/arte.webp" width="1254" height="1254" alt=""></div>
+</main>
+
+<div id="sala" class="sala" hidden>
+  <header class="topo">
+    <img src="img/nome.webp" width="1130" height="200" alt="Transmaite">
+    <div class="topo__codigo">
+      <button class="botao" id="btn-copiar" title="Copiar o convite da sala"><b id="codigo-atual"></b><svg aria-hidden="true"><use href="#i-copia"/></svg><span class="so-largo">Copiar convite</span></button>
+      <button class="botao botao--icone" id="btn-codigo" title="Trocar o código da sala" aria-label="Trocar o código da sala"><svg aria-hidden="true"><use href="#i-troca"/></svg></button>
+    </div>
+    <p id="situacao" role="status">Conectando</p>
+  </header>
+  <div class="corpo">
+    <section class="palco" id="palco" aria-label="Transmissões"></section>
+    <aside class="chat" id="chat" aria-label="Chat da sala">
+      <ol id="chat-lista" aria-live="polite"></ol>
+      <form id="chat-form"><input id="chat-texto" maxlength="500" autocomplete="off" aria-label="Mensagem" placeholder="Escreva para a sala"><button class="botao botao--icone" aria-label="Enviar"><svg aria-hidden="true"><use href="#i-envia"/></svg></button></form>
+    </aside>
+  </div>
+  <nav class="controles" aria-label="Controles">
+    <button class="botao botao--icone" id="btn-mic" aria-pressed="false" aria-label="Microfone" title="Microfone (M)"><svg aria-hidden="true"><use href="#i-mic"/></svg></button>
+    <button class="botao botao--icone" id="btn-cam" aria-pressed="false" aria-label="Câmera" title="Câmera"><svg aria-hidden="true"><use href="#i-cam"/></svg></button>
+    <button class="botao botao--forte" id="btn-tela"><svg aria-hidden="true"><use href="#i-tela"/></svg><span>Transmitir tela</span></button>
+    <button class="botao botao--icone" id="btn-fonte" aria-label="Trocar a tela transmitida" title="Trocar a tela transmitida" hidden><svg aria-hidden="true"><use href="#i-troca"/></svg></button>
+    <button class="botao botao--icone" id="btn-ajuste" popovertarget="ajustes" aria-label="Qualidade" title="Qualidade da transmissão"><svg aria-hidden="true"><use href="#i-ajuste"/></svg></button>
+    <button class="botao botao--icone" id="btn-cinema" aria-pressed="false" aria-label="Modo cinema" title="Modo cinema (C)"><svg aria-hidden="true"><use href="#i-cinema"/></svg></button>
+    <button class="botao botao--icone" id="btn-chat" aria-pressed="false" aria-label="Chat" title="Chat"><svg aria-hidden="true"><use href="#i-chat"/></svg><b id="nao-lidas" hidden></b></button>
+    <button class="botao botao--icone" id="btn-sair" aria-label="Sair da sala" title="Sair da sala"><svg aria-hidden="true"><use href="#i-sair"/></svg></button>
+  </nav>
+  <div id="ajustes" class="ajustes" popover>
+    <h2>Qualidade da transmissão</h2>
+    <label for="q-res">Resolução</label>
+    <select id="q-res">
+      <option value="720p30">720p a 30 quadros</option>
+      <option value="1080p30">1080p a 30 quadros</option>
+      <option value="1080p60">1080p a 60 quadros</option>
+      <option value="1440p60">1440p a 60 quadros</option>
+      <option value="2160p60">4K a 60 quadros</option>
+    </select>
+    <label for="q-tipo">O que vai transmitir</label>
+    <select id="q-tipo"><option value="motion">Jogo ou filme, prioriza fluidez</option><option value="detail">Texto ou trabalho, prioriza nitidez</option></select>
+    <label for="q-codec">Codificação</label>
+    <select id="q-codec"><option value="auto">Automática</option><option value="H264">H.264, mais leve para o PC</option><option value="VP9">VP9, mais nítida</option><option value="AV1">AV1, a mais nítida e pesada</option></select>
+    <p id="q-conta"></p>
+  </div>
+</div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+</body>
+</html>
