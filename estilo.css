@@ -57,14 +57,19 @@ h1{font:700 clamp(38px,4.6vw,66px)/1.02 var(--titulo);overflow-wrap:break-word;m
 .palco.foco .quadro{grid-row:2;width:100%;max-width:220px;justify-self:center}
 .palco.foco .quadro.principal{grid-row:1;grid-column:1/-1;max-width:none}
 .palco.foco.sozinho{grid-template-rows:minmax(0,1fr)}
-.quadro{position:relative;min-width:0;min-height:0;background:var(--ferro);border-radius:6px;overflow:hidden;display:grid;place-items:center;container-type:size;cursor:pointer}
-.quadro::after{content:"";position:absolute;inset:0;border:3px solid var(--verde);border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
+.quadro{position:relative;min-width:0;min-height:0;background:var(--ferro);border-radius:10px;overflow:hidden;display:grid;place-items:center;container-type:size;cursor:pointer}
+.quadro::after{content:"";position:absolute;inset:0;border:3px solid var(--verde);border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s}
 .quadro.falando::after{opacity:1}
 .quadro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
 .quadro.com-video video{opacity:1}
 .quadro.cam video{object-fit:cover}
 .quadro.principal video{object-fit:contain}
-.quadro .inicial{font:700 clamp(28px,26cqmin,120px)/1 var(--titulo);color:var(--rubro-claro)}
+.avatar,.quadro.cam .inicial{display:grid;place-items:center;flex:none;border-radius:50%;background:#b30d16;color:var(--branco);font:600 15px/1 var(--texto)}
+.avatar{width:32px;height:32px}
+[data-cor="1"]{background:#6d2a31!important}[data-cor="2"]{background:#5b5358!important}[data-cor="3"]{background:#8f3a1c!important}[data-cor="4"]{background:#7a1440!important}
+.quadro.cam .inicial{width:clamp(44px,46cqmin,150px);aspect-ratio:1;font-size:clamp(20px,20cqmin,64px)}
+.quadro.tela .inicial{font:600 16px/1 var(--texto);color:var(--branco)}
+.quadro.tela:not(.com-video) .inicial{padding:14px 20px;background:var(--risco);border-radius:24px}
 .quadro.com-video .inicial{visibility:hidden}
 .quadro .espera{position:relative;z-index:1}
 .quadro .nome{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:4px 8px;background:var(--veu);border-radius:3px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
@@ -91,18 +96,39 @@ h1{font:700 clamp(38px,4.6vw,66px)/1.02 var(--titulo);overflow-wrap:break-word;m
 .medida{position:absolute;left:8px;top:8px;padding:4px 8px;background:var(--veu);border-radius:3px;font-size:14px;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .15s;pointer-events:none;display:none}
 .principal .medida:not(:empty){display:block}
 .quadro:hover .medida{opacity:1}
-.chat{width:320px;display:none;grid-template-rows:minmax(0,1fr) auto;background:var(--ferro);border-radius:6px}
+.lateral{width:216px;flex:none;background:var(--ferro);border-radius:10px;padding:12px 8px;overflow-y:auto}
+.lateral h2,.chat h2{display:flex;align-items:center;gap:8px;font:600 15px/1.2 var(--texto);color:var(--cinza)}
+.lateral h2{padding:0 8px 10px}.lateral h2 svg,.chat h2 svg{width:18px;height:18px}
+.lateral ul{list-style:none;padding:0}
+.lateral button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 8px;border:0;border-radius:6px;background:none;color:var(--cinza);font:400 16px/1.2 var(--texto);text-align:left;cursor:pointer}
+.lateral button:hover{background:var(--aco);color:var(--prata)}
+.lateral .falando button{color:var(--branco)}
+.lateral .falando .avatar{box-shadow:0 0 0 2px var(--ferro),0 0 0 4px var(--verde)}
+.membro__nome{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.membro__sinais{display:flex;align-items:center;gap:6px}
+.membro__sinais svg{width:17px;height:17px}
+.membro__sinais b{padding:3px 6px;border-radius:8px;background:var(--rubro);color:var(--branco);font:600 11px/1 var(--texto)}
+.chat{width:320px;display:none;grid-template-rows:auto minmax(0,1fr) auto;background:var(--ferro);border-radius:10px}
+.chat h2{padding:14px 12px;border-bottom:1px solid var(--aco)}
 .sala.chat-aberto .chat{display:grid}
 .chat ol{list-style:none;padding:12px;overflow-y:auto;overscroll-behavior:contain}
-.chat li{margin-bottom:12px;overflow-wrap:anywhere}
-.chat li b{color:var(--rubro-claro);display:block;font-size:15px}
+.chat li{position:relative;min-height:36px;margin-bottom:14px;padding-left:44px;overflow-wrap:anywhere}
+.chat li .avatar{position:absolute;left:0;top:2px}
+.chat li.vazio{padding-left:0}
+.chat li b{color:var(--branco);display:block;font-size:15px}
 .chat li time{color:var(--cinza);font-weight:400;margin-left:8px;font-size:14px}
 .chat li.vazio{color:var(--cinza)}
 .chat form{display:flex;gap:8px;padding:8px}
 #nao-lidas{position:absolute;top:2px;right:2px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--rubro);color:var(--branco);font-size:13px;line-height:20px}
 .controles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 16px}
-#btn-tela.ligado{background:var(--prata);color:var(--preto)}
-#btn-sair{color:var(--rubro-claro);margin-left:12px}
+.controles .botao{border-radius:24px}
+.controles select{border-radius:24px}
+#btn-mic[aria-pressed=false],#btn-surdo[aria-pressed=true]{background:var(--rubro-fundo);color:var(--rubro-claro)}
+#btn-mic[aria-pressed=true],#btn-cam[aria-pressed=true]{background:var(--prata);color:var(--preto)}
+#btn-chat[aria-pressed=true],#btn-cinema[aria-pressed=true]{background:var(--risco);color:var(--branco)}
+#btn-tela.ligado{background:var(--verde);color:var(--preto)}
+#btn-sair{width:64px;background:var(--rubro);color:var(--branco);margin-left:8px}
+#btn-sair:hover{background:var(--rubro-claro)}
 .ajustes{margin:auto auto 84px;width:min(380px,calc(100% - 24px));padding:20px;background:var(--ferro);color:var(--prata);border:1px solid var(--risco);border-radius:6px}
 .ajustes h2{font:700 22px/1.1 var(--titulo);margin-bottom:12px}
 .ajustes select{margin:4px 0 12px}
@@ -112,7 +138,7 @@ h1{font:700 clamp(38px,4.6vw,66px)/1.02 var(--titulo);overflow-wrap:break-word;m
 .ajustes p{color:var(--cinza);font-size:15px}
 .aviso{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:9;max-width:min(520px,calc(100% - 24px));padding:12px 16px;background:var(--prata);color:var(--preto);border-radius:4px;font-weight:600}
 .sala.cinema{grid-template-rows:minmax(0,1fr)}
-.sala.cinema .topo{display:none}
+.sala.cinema .topo,.sala.cinema .lateral{display:none}
 .sala.cinema .corpo{padding:0}
 .sala.cinema .palco{display:block}
 .sala.cinema .quadro:not(.principal){position:absolute;visibility:hidden;width:1px;height:1px}
@@ -120,21 +146,23 @@ h1{font:700 clamp(38px,4.6vw,66px)/1.02 var(--titulo);overflow-wrap:break-word;m
 .sala.cinema .controles{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:3;background:var(--veu);border-radius:8px 8px 0 0;transition:opacity .2s}
 .sala.cinema.parado .controles:not(:hover,:focus-within){opacity:0}
 @media (hover:none){.barra{opacity:1}}
-@media (max-width:1180px){.da-tela{width:100%;margin:0}.da-tela .barra{justify-content:center}}
+@media (max-width:1240px){.da-tela{width:100%;margin:0}.da-tela .barra{justify-content:center}}
+@media (max-width:1100px){.sala.chat-aberto .lateral{display:none}}
 @media (max-width:860px){
   .inicio{grid-template-columns:minmax(0,1fr);align-content:center}
   .arte{display:none}
   .entrada{padding:20px;width:min(480px,100%);margin:auto}
   .entrada__logo{display:block;margin-bottom:16px}
   h1{font-size:34px}.entrada p{margin:8px 0 20px}
-  .so-largo,.topo p{display:none}
+  .so-largo,.topo p,.lateral{display:none}
   .nova{order:9;width:100%}
   .topo{padding:8px;gap:8px;flex-wrap:wrap}.topo img{height:24px;flex:1 1 0;min-width:0;object-fit:contain;object-position:left}
   .corpo{padding:0 8px;position:relative}
   .chat{position:absolute;inset:0 8px;width:auto;z-index:2}
   .controles{gap:4px;padding:8px 8px}
-  .controles .botao--icone{width:42px}.controles .botao--forte{padding:0 12px}.controles .botao--forte span{display:none}
-  #btn-sair{margin-left:0}
+  .controles .botao--icone{width:40px;min-height:44px}.controles #btn-tela{width:40px;min-height:44px;padding:0}#btn-tela span{display:none}
+  .controles #btn-sair{width:46px;margin-left:0}
+  .controles:has(#btn-fonte:not([hidden])) #btn-cinema{display:none}
   .barra input{display:none}
   .da-tela .barra{gap:4px}
 }
